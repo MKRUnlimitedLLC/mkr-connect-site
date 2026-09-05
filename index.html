@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MKR Connect LLC — Draft</title>
+  <meta name="description" content="Product studio and venture desk. Draft placeholder site." />
+  <style>
+    :root {
+      --ink: #1A1A1A;
+      --coral: #E07A5F;
+      --coral-soft: #F4D4C8;
+      --amber: #E9C46A;
+      --cream: #F7F3EE;
+      --cream-deep: #EFE8DF;
+      --muted: #5C564E;
+      --white: #FFFCF9;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+    a { color: var(--coral); text-decoration: none; }
+    a:hover { color: #c4654c; }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.5rem; }
+
+    body::before {
+      content: "DRAFT";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      font-size: clamp(4rem, 18vw, 10rem);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(26, 26, 26, 0.035);
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+    header, main, footer { position: relative; z-index: 1; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--cream-deep);
+      padding: 1.05rem 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--ink);
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { color: var(--coral); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--ink); }
+
+    .hero {
+      padding: 4.75rem 0 4rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 0%, rgba(224, 122, 95, 0.12), transparent),
+        radial-gradient(ellipse 50% 40% at 10% 100%, rgba(233, 196, 106, 0.15), transparent),
+        var(--cream);
+    }
+    .studio-mark { margin-bottom: 1.5rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero .lede {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 30em;
+      margin: 0 auto;
+    }
+
+    section { padding: 3.75rem 0; }
+    section.alt { background: var(--white); border-top: 1px solid var(--cream-deep); border-bottom: 1px solid var(--cream-deep); }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.65rem;
+    }
+    h2 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .prose { max-width: 38em; color: var(--muted); }
+    .prose p + p { margin-top: 1rem; }
+
+    .chips-wrap { margin-top: 2rem; }
+    .chips-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .chip {
+      display: inline-block;
+      background: var(--cream-deep);
+      color: var(--ink);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid rgba(92, 86, 78, 0.12);
+    }
+
+    .ideas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .idea {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid var(--cream-deep);
+    }
+    .idea .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--coral);
+      margin-bottom: 1rem;
+    }
+    .idea .dot.amber { background: var(--amber); }
+    .idea h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+    .idea p { color: var(--muted); font-size: 0.98rem; }
+
+    .cta {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 3.5rem 0;
+      text-align: center;
+    }
+    .cta h2 { color: var(--white); margin-bottom: 0.75rem; }
+    .cta p { color: rgba(247, 243, 238, 0.7); margin-bottom: 1.5rem; max-width: 32em; margin-left: auto; margin-right: auto; }
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+    .cta a.btn {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .cta a.btn:hover { background: #c4654c; color: #fff; }
+    .cta a.ghost {
+      display: inline-block;
+      border: 1px solid rgba(247, 243, 238, 0.3);
+      color: var(--cream);
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    .cta a.ghost:hover { border-color: var(--coral); color: var(--coral-soft); }
+
+    footer {
+      background: #121212;
+      color: rgba(247, 243, 238, 0.6);
+      padding: 2rem 0;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    footer .entity { color: var(--cream); font-weight: 600; margin-bottom: 0.35rem; }
+    footer .draft-note {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--coral);
+      opacity: 0.55;
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 3.25rem 0 2.75rem; }
+      section { padding: 2.75rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="17" cy="17" r="15" stroke="#E07A5F" stroke-width="2"/>
+          <circle cx="17" cy="17" r="6" fill="#E07A5F"/>
+          <circle cx="17" cy="6" r="2.5" fill="#E9C46A"/>
+          <circle cx="26.5" cy="22" r="2.5" fill="#E9C46A"/>
+          <circle cx="7.5" cy="22" r="2.5" fill="#E9C46A"/>
+        </svg>
+        <span>MKR Connect</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#work">In motion</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="studio-mark" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="17" r="15" stroke="#E07A5F" stroke-width="2"/>
+            <circle cx="17" cy="17" r="6" fill="#E07A5F"/>
+            <circle cx="17" cy="6" r="2.5" fill="#E9C46A"/>
+            <circle cx="26.5" cy="22" r="2.5" fill="#E9C46A"/>
+            <circle cx="7.5" cy="22" r="2.5" fill="#E9C46A"/>
+          </svg>
+        </div>
+        <span class="eyebrow">Product studio · Venture desk</span>
+        <h1>Connect ideas to customers.</h1>
+        <p class="lede">MKR Connect LLC is a product studio and venture desk under the family stack—early products, experiments, and project teams exploring what should exist next.</p>
+      </div>
+    </section>
+
+    <section id="studio" class="alt">
+      <div class="wrap">
+        <span class="section-label">Studio</span>
+        <h2>A place for early work</h2>
+        <div class="prose">
+          <p>We incubate and shape early products—small teams, short cycles, honest feedback. Some efforts stay experiments; others grow into fuller offerings elsewhere in the stack.</p>
+          <p>The tone is lab more than launch pad: curious, practical, and comfortable with drafts.</p>
+        </div>
+        <div class="ideas">
+          <article class="idea">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Explore</h3>
+            <p>Test concepts with real people before committing to a full build.</p>
+          </article>
+          <article class="idea">
+            <div class="dot amber" aria-hidden="true"></div>
+            <h3>Shape</h3>
+            <p>Refine scope, voice, and usefulness with project teams close to the idea.</p>
+          </article>
+          <article class="idea">
+            <div class="dot" aria-hidden="true"></div>
+            <h3>Connect</h3>
+            <p>Find the right path from prototype to something customers can actually use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <span class="section-label">In motion</span>
+        <h2>Selected work</h2>
+        <div class="prose">
+          <p>Names of project teams and experiments currently in motion. Listed for orientation only—no promises, no storefront claims.</p>
+        </div>
+        <div class="chips-wrap">
+          <p class="chips-label">Selected work</p>
+          <div class="chips" role="list">
+            <span class="chip" role="listitem">FormSense</span>
+            <span class="chip" role="listitem">Talk This Over</span>
+            <span class="chip" role="listitem">Fool the Chat</span>
+            <span class="chip" role="listitem">Kaiden Cooks</span>
+            <span class="chip" role="listitem">Second Sticks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap">
+        <h2>Say hello</h2>
+        <p>Inquiries via mkrconnectllc.com are welcome at the addresses below.</p>
+        <div class="cta-links">
+          <a class="btn" href="mailto:contact@mkrconnectllc.com">contact@mkrconnectllc.com</a>
+          <a class="ghost" href="mailto:info@mkrconnectllc.com">info@mkrconnectllc.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="entity">MKR Connect LLC</p>
+      <p>North Dakota · 2026</p>
+      <p style="margin-top:0.4rem;">mkrconnectllc.com</p>
+      <p class="draft-note">Draft placeholder — not a live site</p>
+    </div>
+  </footer>
+</body>
+</html>
