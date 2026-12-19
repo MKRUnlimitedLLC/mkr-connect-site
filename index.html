@@ -1,349 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MKR Connect LLC — Draft</title>
-  <meta name="description" content="Product studio and venture desk. Draft placeholder site." />
-  <style>
-    :root {
-      --ink: #1A1A1A;
-      --coral: #E07A5F;
-      --coral-soft: #F4D4C8;
-      --amber: #E9C46A;
-      --cream: #F7F3EE;
-      --cream-deep: #EFE8DF;
-      --muted: #5C564E;
-      --white: #FFFCF9;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--cream);
-      line-height: 1.65;
-      font-size: 1.05rem;
-    }
-    a { color: var(--coral); text-decoration: none; }
-    a:hover { color: #c4654c; }
-    .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.5rem; }
-
-    body::before {
-      content: "DRAFT";
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-28deg);
-      font-size: clamp(4rem, 18vw, 10rem);
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: rgba(26, 26, 26, 0.035);
-      pointer-events: none;
-      z-index: 0;
-      white-space: nowrap;
-    }
-    header, main, footer { position: relative; z-index: 1; }
-
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--cream-deep);
-      padding: 1.05rem 0;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      color: var(--ink);
-      font-weight: 650;
-      letter-spacing: -0.01em;
-    }
-    .brand:hover { color: var(--coral); }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    nav a:hover { color: var(--ink); }
-
-    .hero {
-      padding: 4.75rem 0 4rem;
-      text-align: center;
-      background:
-        radial-gradient(ellipse 60% 50% at 80% 0%, rgba(224, 122, 95, 0.12), transparent),
-        radial-gradient(ellipse 50% 40% at 10% 100%, rgba(233, 196, 106, 0.15), transparent),
-        var(--cream);
-    }
-    .studio-mark { margin-bottom: 1.5rem; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--coral);
-      margin-bottom: 0.85rem;
-    }
-    .hero h1 {
-      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-    .hero .lede {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 30em;
-      margin: 0 auto;
-    }
-
-    section { padding: 3.75rem 0; }
-    section.alt { background: var(--white); border-top: 1px solid var(--cream-deep); border-bottom: 1px solid var(--cream-deep); }
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--coral);
-      margin-bottom: 0.65rem;
-    }
-    h2 {
-      font-size: clamp(1.35rem, 3vw, 1.75rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-    .prose { max-width: 38em; color: var(--muted); }
-    .prose p + p { margin-top: 1rem; }
-
-    .chips-wrap { margin-top: 2rem; }
-    .chips-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 0.85rem;
-      letter-spacing: 0.04em;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .chip {
-      display: inline-block;
-      background: var(--cream-deep);
-      color: var(--ink);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid rgba(92, 86, 78, 0.12);
-    }
-
-    .ideas {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-    .idea {
-      background: var(--cream);
-      border-radius: 12px;
-      padding: 1.5rem;
-      border: 1px solid var(--cream-deep);
-    }
-    .idea .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--coral);
-      margin-bottom: 1rem;
-    }
-    .idea .dot.amber { background: var(--amber); }
-    .idea h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-    .idea p { color: var(--muted); font-size: 0.98rem; }
-
-    .cta {
-      background: var(--ink);
-      color: var(--cream);
-      padding: 3.5rem 0;
-      text-align: center;
-    }
-    .cta h2 { color: var(--white); margin-bottom: 0.75rem; }
-    .cta p { color: rgba(247, 243, 238, 0.7); margin-bottom: 1.5rem; max-width: 32em; margin-left: auto; margin-right: auto; }
-    .cta-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      justify-content: center;
-    }
-    .cta a.btn {
-      display: inline-block;
-      background: var(--coral);
-      color: #fff;
-      padding: 0.7rem 1.35rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .cta a.btn:hover { background: #c4654c; color: #fff; }
-    .cta a.ghost {
-      display: inline-block;
-      border: 1px solid rgba(247, 243, 238, 0.3);
-      color: var(--cream);
-      padding: 0.7rem 1.35rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-    }
-    .cta a.ghost:hover { border-color: var(--coral); color: var(--coral-soft); }
-
-    footer {
-      background: #121212;
-      color: rgba(247, 243, 238, 0.6);
-      padding: 2rem 0;
-      font-size: 0.88rem;
-      text-align: center;
-    }
-    footer .entity { color: var(--cream); font-weight: 600; margin-bottom: 0.35rem; }
-    footer .draft-note {
-      margin-top: 0.85rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--coral);
-      opacity: 0.55;
-    }
-
-    @media (max-width: 560px) {
-      .hero { padding: 3.25rem 0 2.75rem; }
-      section { padding: 2.75rem 0; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="17" cy="17" r="15" stroke="#E07A5F" stroke-width="2"/>
-          <circle cx="17" cy="17" r="6" fill="#E07A5F"/>
-          <circle cx="17" cy="6" r="2.5" fill="#E9C46A"/>
-          <circle cx="26.5" cy="22" r="2.5" fill="#E9C46A"/>
-          <circle cx="7.5" cy="22" r="2.5" fill="#E9C46A"/>
-        </svg>
-        <span>MKR Connect</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="#studio">Studio</a></li>
-          <li><a href="#work">In motion</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <div class="studio-mark" aria-hidden="true">
-          <svg width="64" height="64" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="17" cy="17" r="15" stroke="#E07A5F" stroke-width="2"/>
-            <circle cx="17" cy="17" r="6" fill="#E07A5F"/>
-            <circle cx="17" cy="6" r="2.5" fill="#E9C46A"/>
-            <circle cx="26.5" cy="22" r="2.5" fill="#E9C46A"/>
-            <circle cx="7.5" cy="22" r="2.5" fill="#E9C46A"/>
-          </svg>
-        </div>
-        <span class="eyebrow">Product studio · Venture desk</span>
-        <h1>Connect ideas to customers.</h1>
-        <p class="lede">MKR Connect LLC is a product studio and venture desk under the family stack—early products, experiments, and project teams exploring what should exist next.</p>
-      </div>
-    </section>
-
-    <section id="studio" class="alt">
-      <div class="wrap">
-        <span class="section-label">Studio</span>
-        <h2>A place for early work</h2>
-        <div class="prose">
-          <p>We incubate and shape early products—small teams, short cycles, honest feedback. Some efforts stay experiments; others grow into fuller offerings elsewhere in the stack.</p>
-          <p>The tone is lab more than launch pad: curious, practical, and comfortable with drafts.</p>
-        </div>
-        <div class="ideas">
-          <article class="idea">
-            <div class="dot" aria-hidden="true"></div>
-            <h3>Explore</h3>
-            <p>Test concepts with real people before committing to a full build.</p>
-          </article>
-          <article class="idea">
-            <div class="dot amber" aria-hidden="true"></div>
-            <h3>Shape</h3>
-            <p>Refine scope, voice, and usefulness with project teams close to the idea.</p>
-          </article>
-          <article class="idea">
-            <div class="dot" aria-hidden="true"></div>
-            <h3>Connect</h3>
-            <p>Find the right path from prototype to something customers can actually use.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="wrap">
-        <span class="section-label">In motion</span>
-        <h2>Selected work</h2>
-        <div class="prose">
-          <p>Names of project teams and experiments currently in motion. Listed for orientation only—no promises, no storefront claims.</p>
-        </div>
-        <div class="chips-wrap">
-          <p class="chips-label">Selected work</p>
-          <div class="chips" role="list">
-            <span class="chip" role="listitem">FormSense</span>
-            <span class="chip" role="listitem">Talk This Over</span>
-            <span class="chip" role="listitem">Fool the Chat</span>
-            <span class="chip" role="listitem">Kaiden Cooks</span>
-            <span class="chip" role="listitem">Second Sticks</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="wrap">
-        <h2>Say hello</h2>
-        <p>Inquiries via mkrconnectllc.com are welcome at the addresses below.</p>
-        <div class="cta-links">
-          <a class="btn" href="mailto:contact@mkrconnectllc.com">contact@mkrconnectllc.com</a>
-          <a class="ghost" href="mailto:info@mkrconnectllc.com">info@mkrconnectllc.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p class="entity">MKR Connect LLC</p>
-      <p>North Dakota · 2026</p>
-      <p style="margin-top:0.4rem;">mkrconnectllc.com</p>
-      <p class="draft-note">Draft placeholder — not a live site</p>
-    </div>
-  </footer>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MKR Connect LLC | North Dakota Product Studio</title>
+<meta name="description" content="Explore MKR Connect’s work in North Dakota, from a phone-based baseball scorebook to a daily game about spotting AI-generated images.">
+<link rel="canonical" href="https://mkrconnectllc.com/"><meta name="theme-color" content="#fffcf4">
+<meta property="og:title" content="MKR Connect LLC | North Dakota Product Studio"><meta property="og:type" content="website">
+<meta property="og:url" content="https://mkrconnectllc.com/"><meta property="og:description" content="Explore MKR Connect’s work in North Dakota, from a phone-based baseball scorebook to a daily game about spotting AI-generated images.">
+<meta property="og:image" content="https://mkrconnectllc.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MKR Connect, North Dakota product studio"><meta property="og:site_name" content="MKR Connect LLC">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mkrconnectllc.com/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://mkrconnectllc.com/#organization","name":"MKR Connect LLC","url":"https://mkrconnectllc.com/","logo":"https://mkrconnectllc.com/mkr-connect.png","email":"contact@mkrconnectllc.com","description":"A North Dakota product studio building and testing tools for everyday tasks."}</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="MKR Connect home"><img src="mkr-connect.png" width="3509" height="2481" alt="MKR Connect"></a>
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#studio">Studio</a><a class="contact" href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="intro">
+<div class="copy"><p class="label"><i></i>Product studio · North Dakota</p>
+<h1 id="intro">What if this<br><em>were easier?</em></h1>
+<p class="lead">MKR Connect builds and tests ideas for everyday tasks, from keeping score at a ballgame to filling out a form on a phone.</p>
+<a class="button" href="#work">Explore our projects <span aria-hidden="true">↓</span></a></div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 430" fill="none">
+<circle cx="238" cy="221" r="168" fill="#ffdb83"/>
+<path d="M8 287Q81 175 163 143M321 84L363 78Q478 57 450 147Q420 244 320 314T114 393Q-34 408 8 287" stroke="#8d5945" stroke-width="2.4" stroke-dasharray="5 9" stroke-linecap="round"/>
+<g fill="#ae241f"><path d="M124 28q1 19 19 21-18 2-19 22-2-20-20-22 18-2 20-21M402 225q2 16 18 18-16 2-18 18-2-16-18-18 16-2 18-18"/>
+<circle cx="70" cy="324" r="6"/><circle cx="306" cy="42" r="5"/></g>
+<g stroke="#211d1b" stroke-width="4" stroke-linecap="round"><path d="m349 140 21-15m-11 32 24-3m-39-31 8-18"/></g>
+<ellipse cx="232" cy="352" rx="100" ry="9" fill="#d5933b" opacity=".65"/>
+<svg x="116" y="80" width="224" height="278" viewBox="62 135 188 222"><image href="mkr-connect.png" width="700" height="495"/></svg>
+</svg>
+<span class="tile ball"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M10 13Q25 24 10 35M38 13Q23 24 38 35M13 21l5-3m-4 8h5m-6 5 5-2m17-8-5-3m4 8h-5m6 5-5-2"/></svg></span><span class="tile form"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="38" height="24" rx="5"/><path d="M15 18v12m-3-12h6m-6 12h6m7-5 4 4 8-10"/></svg></span><span class="tile chat"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h32v24H24l-10 9v-9H8z"/><path d="m24 12 2.7 6.2L33 21l-6.3 2.6L24 30l-2.7-6.4L15 21l6.3-2.8z"/></svg></span>
+</div></section>
+<section id="work" class="work"><div class="wrap">
+<p class="label">Our work</p><h2>Selected projects</h2>
+<article><span class="tile ball"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M10 13Q25 24 10 35M38 13Q23 24 38 35M13 21l5-3m-4 8h5m-6 5 5-2m17-8-5-3m4 8h-5m6 5-5-2"/></svg></span><div><h3>Diamond Book</h3><p>Track runs, outs and pitch counts on your phone from the bleachers or the dugout. You can start a game without entering a lineup.</p></div><a class="out" href="https://mkrunlimitedllc.github.io/diamond-book/">Open scorebook <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a></article>
+<article><span class="tile chat"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h32v24H24l-10 9v-9H8z"/><path d="m24 12 2.7 6.2L33 21l-6.3 2.6L24 30l-2.7-6.4L15 21l6.3-2.8z"/></svg></span><div><h3>Fool the Chat</h3><p>Can you tell a real image from an AI creation? Try the daily set of ten and decide which images mix the two.</p></div><a class="out" href="https://www.foolthechat.com/">Visit the game <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a></article>
+<article><span class="tile switch"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h13m8 0h13M7 33h5m8 0h21"/><circle cx="24" cy="15" r="5"/><circle cx="16" cy="33" r="5"/></svg></span><div><h3>Upgrade without AI</h3><p>A Windows 11 utility for turning off selected AI features. The project notes explain which settings your edition of Windows supports.</p></div><a class="out" href="https://github.com/MKRUnlimitedLLC/upgrade-without-ai">View on GitHub <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a></article>
+<article><span class="tile cook"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34V24C2 25 2 8 15 11 17 1 31 1 33 11 46 8 46 25 34 24v10zM14 34v6h20v-6M21 28l-1-7m7 7 1-7"/></svg></span><div><h3>Kaiden Cooks</h3><p>A family cooking project with simple recipes for kids and grown-ups to make together. Recipes and videos are coming soon.</p></div><a class="out" href="https://kaidencooks.com/">Visit Kaiden Cooks <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a></article>
+</div></section>
+<section class="wrap split" id="studio"><div><p class="label">The studio</p><h2>Start with one task.</h2></div>
+<div><p>We start with a prototype and watch someone use it. Where do they hesitate? What do they try next? Those moments guide the next change.</p>
+<p>Take <strong>FormSense</strong>, a browser extension we’ve been testing. When a form asks for a phone number, it can bring up the number pad and add the punctuation as you type.</p>
+<p>Other studio projects include <strong>Talk This Over</strong> and <strong>Second Sticks</strong>.</p></div></section>
+<section id="contact"><div class="wrap split"><div><p class="label">Contact</p><h2>Talk to the studio.</h2><p>For project questions, feedback or partnerships, tell us which idea caught your eye.</p></div>
+<div class="emails"><a href="mailto:contact@mkrconnectllc.com">contact@mkrconnectllc.com <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a><span>General information</span><a href="mailto:info@mkrconnectllc.com">info@mkrconnectllc.com <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38 37 11M11 11h26v26"/></svg></a></div></div></section>
+</main><footer><div class="wrap bar"><span>© 2026 MKR Connect LLC</span><a href="privacy.html">Privacy</a><a href="#top">Back to top ↑</a></div></footer></body></html>
